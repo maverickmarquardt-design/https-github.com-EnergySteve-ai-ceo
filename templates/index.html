@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CEO | Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">NEXUS AI</span>
+      </div>
+      <div class="header-divider"></div>
+      <span class="header-label">CEO Command Center</span>
+    </div>
+    <div class="header-center">
+      <div class="status-badge">
+        <span class="status-dot pulse-green"></span>
+        AI SYSTEM ONLINE
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="header-date" id="header-date"></span>
+      <span class="header-clock" id="header-clock"></span>
+      <div class="connection-indicator" id="conn-indicator" title="API connection">
+        <span class="conn-dot"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN GRID ──────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- KPI STRIP -->
+    <section class="kpi-strip">
+      <div class="kpi-card" data-accent="cyan">
+        <div class="kpi-label">Annual Recurring Revenue</div>
+        <div class="kpi-value" id="kpi-arr">—</div>
+        <div class="kpi-meta">
+          <span class="kpi-delta" id="kpi-arr-delta"></span>
+          <span class="kpi-sub">vs last month</span>
+        </div>
+      </div>
+      <div class="kpi-card" data-accent="green">
+        <div class="kpi-label">YoY Growth</div>
+        <div class="kpi-value" id="kpi-growth">—</div>
+        <div class="kpi-meta">
+          <span class="kpi-delta kpi-up" id="kpi-growth-delta"></span>
+          <span class="kpi-sub">year-over-year</span>
+        </div>
+      </div>
+      <div class="kpi-card" data-accent="amber">
+        <div class="kpi-label">Monthly Burn Rate</div>
+        <div class="kpi-value" id="kpi-burn">—</div>
+        <div class="kpi-meta">
+          <span class="kpi-delta kpi-down" id="kpi-burn-delta"></span>
+          <span class="kpi-sub">below target ✓</span>
+        </div>
+      </div>
+      <div class="kpi-card" data-accent="purple">
+        <div class="kpi-label">Runway</div>
+        <div class="kpi-value" id="kpi-runway">—</div>
+        <div class="kpi-meta">
+          <span class="kpi-delta" id="kpi-cash-delta"></span>
+          <span class="kpi-sub">cash on hand</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEFT COLUMN -->
+    <section class="col-left">
+
+      <!-- AGENT FLEET -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Agent Fleet</span>
+          <span class="panel-badge" id="agents-active-count">6 active</span>
+        </div>
+        <div class="agent-grid" id="agent-grid">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- REVENUE CHART -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">ARR Trajectory</span>
+          <span class="panel-badge">12 months</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-revenue"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <section class="col-right">
+
+      <!-- DECISION QUEUE -->
+      <div class="panel panel-decisions">
+        <div class="panel-header">
+          <span class="panel-title">Decision Queue</span>
+          <span class="panel-badge urgent" id="decision-count">5 pending</span>
+        </div>
+        <div class="decision-list" id="decision-list">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- ACTIVITY FEED -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Live Activity</span>
+          <span class="panel-badge">real-time</span>
+        </div>
+        <div class="activity-feed" id="activity-feed">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- INTELLIGENCE FEED -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">AI Intelligence</span>
+          <span class="panel-badge cyan">insights</span>
+        </div>
+        <div class="intel-list" id="intel-list">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
